@@ -87,8 +87,7 @@ function [xopt, fopt, exitflag, output] = bds(fun, x0, options)
 %                               Algorithm is omitted, num_blocks can specify a general
 %                               partition, visited cyclically. Permuted visits draw a new
 %                               permutation after every full round. Randomized visits
-%                               exclude the most recent num_blocks-1 visited blocks
-%                               when sampling the next block.
+%                               select one block independently and uniformly at each visit.
 %   grouped_direction_indices   A cell array of length num_blocks, where each cell contains a vector
 %                               of indices corresponding to the directions assigned to that block.
 %                               Each index is in the range 1 to n, where n is the problem dimension.
@@ -359,8 +358,7 @@ end
 % Use a private random stream for block scheduling. This avoids consuming the
 % caller's random stream, which may also be used by a noisy objective function.
 random_stream = RandStream('mt19937ar', 'Seed', options.seed);
-% Keep the actual block history even when output_block_hist is false. It also
-% supplies the preceding visits excluded by the randomized selection rule.
+% Keep the actual block history even when output_block_hist is false.
 % Iterations k start at zero; MATLAB stores visit k in column k+1.
 block_hist = zeros(1, MaxFunctionEvaluations);
 num_visited_blocks = 0;
@@ -465,11 +463,7 @@ for k = 0:MaxFunctionEvaluations - 1
     end
     position = mod(k, num_blocks) + 1;
     if strcmp(options.Algorithm, 'rbds')
-        % Preserve the established randomized rule: exclude the last num_blocks-1
-        % visits, then sample one available block using the private stream.
-        first = max(1, k - num_blocks + 2);
-        available = setdiff(1:num_blocks, block_hist(first:k));
-        i = available(random_stream.randperm(numel(available), 1));
+        i = random_stream.randperm(num_blocks, 1);
     else
         if position == 1
             order = random_stream.randperm(num_blocks, num_blocks);

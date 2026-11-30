@@ -651,13 +651,17 @@ end
 options.Algorithm = 'unknown';
 verifyError(testcase, @() bds(@chrosen, x0, options), 'BDS:InvalidAlgorithm');
 
-% The surviving randomized schedule excludes the preceding n-1 visits.
+% Random visits draw independently from all blocks, including the last one.
 options = struct('Algorithm', 'rbds', 'output_block_hist', true, ...
     'MaxFunctionEvaluations', 80, 'StepTolerance', 0, 'seed', 1);
 [~, ~, ~, output] = bds(@(x)1, zeros(4, 1), options);
-for k = 4:numel(output.blocks_hist)
-    verifyEqual(testcase, numel(unique(output.blocks_hist(k - 3:k))), 4);
+stream = RandStream('mt19937ar', 'Seed', options.seed);
+expected = zeros(size(output.blocks_hist));
+for k = 1:numel(expected)
+    expected(k) = stream.randperm(4, 1);
 end
+verifyEqual(testcase, output.blocks_hist, expected);
+verifyTrue(testcase, any(diff(expected) == 0));
 % Defaults are identical for all objectives, while explicit factors survive.
 defaults = set_options(struct(), 3, x0);
 verifyEqual(testcase, defaults.expand, 2);
