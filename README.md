@@ -41,8 +41,43 @@ Pass options as the third argument to `bds(fun, x0, options)`. Run `help bds` fo
 
 ## Tests and benchmarks
 
-[![BDS regression](https://github.com/bladesopt/bds/actions/workflows/bds_regression_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/bds_regression_test.yml)
-
 - [Run the tests](https://github.com/blockwise-direct-search/bds/blob/main/tests/README.md)
 - [Explore the benchmarks](https://github.com/blockwise-direct-search/bds/tree/main/research)
 - [View GitHub Actions results](https://github.com/bladesopt/bds/actions)
+
+### Tests
+
+| Workflow | Status |
+| --- | --- |
+| Production BDS regression | [![BDS regression](https://github.com/bladesopt/bds/actions/workflows/bds_regression_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/bds_regression_test.yml) |
+| Unit tests | [![Unit tests](https://github.com/bladesopt/bds/actions/workflows/unit_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/unit_test.yml) |
+| Stress tests | [![Stress tests](https://github.com/bladesopt/bds/actions/workflows/stress_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/stress_test.yml) |
+| Parallel behavior | [![Parallel tests](https://github.com/bladesopt/bds/actions/workflows/parallel_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/parallel_test.yml) |
+| Recursive calls | [![Recursive tests](https://github.com/bladesopt/bds/actions/workflows/recursive_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/recursive_test.yml) |
+| Gradient estimation | [![Gradient tests](https://github.com/bladesopt/bds/actions/workflows/gradient_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/gradient_test.yml) |
+| Simplified BDS verification | [![Simplified BDS](https://github.com/bladesopt/bds/actions/workflows/verify_simplified_bds.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/verify_simplified_bds.yml) |
+| NORMA verification | [![NORMA](https://github.com/bladesopt/bds/actions/workflows/verify_norma.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/verify_norma.yml) |
+| MATLAB spelling | [![MATLAB spelling](https://github.com/bladesopt/bds/actions/workflows/spelling.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/spelling.yml) |
+| TeX/Bib spelling | [![TeX/Bib spelling](https://github.com/bladesopt/bds/actions/workflows/spell_check.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/spell_check.yml) |
+
+### Solver benchmarks
+
+| Comparison | Size | Status |
+| --- | --- | --- |
+| BDS vs BFO | small | [![BDS vs BFO small](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfo_small_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfo_small_s2mpj.yml) |
+| BDS vs BFO | big | [![BDS vs BFO big](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfo_big_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfo_big_s2mpj.yml) |
+| BDS vs NOMAD | small | [![BDS vs NOMAD small](https://github.com/bladesopt/bds/actions/workflows/profile_bds_nomad_small_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_nomad_small_s2mpj.yml) |
+| BDS vs NOMAD | big | [![BDS vs NOMAD big](https://github.com/bladesopt/bds/actions/workflows/profile_bds_nomad_big_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_nomad_big_s2mpj.yml) |
+| BDS vs NEWUOA | small | [![BDS vs NEWUOA small](https://github.com/bladesopt/bds/actions/workflows/profile_bds_newuoa_small_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_newuoa_small_s2mpj.yml) |
+| BDS vs NEWUOA | big | [![BDS vs NEWUOA big](https://github.com/bladesopt/bds/actions/workflows/profile_bds_newuoa_big_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_newuoa_big_s2mpj.yml) |
+| BDS vs BFGS without supplied gradients | small | [![BDS vs BFGS small](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfgs_no_gradient_small_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfgs_no_gradient_small_s2mpj.yml) |
+| BDS vs BFGS without supplied gradients | big | [![BDS vs BFGS big](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfgs_no_gradient_big_s2mpj.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/profile_bds_bfgs_no_gradient_big_s2mpj.yml) |
+
+### BDS benchmarks
+
+| Experiment | Size | Status |
+| --- | --- | --- |
+| Acceleration off vs on | small | [![BDS acceleration small](https://github.com/bladesopt/bds/actions/workflows/benchmark_bds_acceleration_small.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/benchmark_bds_acceleration_small.yml) |
+| Acceleration off vs on | big | [![BDS acceleration big](https://github.com/bladesopt/bds/actions/workflows/benchmark_bds_acceleration_big.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/benchmark_bds_acceleration_big.yml) |
+| Function/gradient stopping | big | [![BDS termination big](https://github.com/bladesopt/bds/actions/workflows/benchmark_bds_termination_big.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/benchmark_bds_termination_big.yml) |
+| Invalid function evaluations | big | [![Invalid evaluations](https://github.com/bladesopt/bds/actions/workflows/invalid_function_evaluation_test.yml/badge.svg?branch=main)](https://github.com/bladesopt/bds/actions/workflows/invalid_function_evaluation_test.yml) |

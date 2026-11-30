@@ -9,8 +9,7 @@ f=evaluate(x);best=x;fbest=f;flag=1;
 for k=1:o.MaxFunctionEvaluations
     if numel(raw)>=o.MaxFunctionEvaluations || f<=o.ftarget,break;end
     if strcmp(o.Algorithm,'rbds')
-        available=setdiff(1:n,blocks(max(1,k-n+1):end));
-        order=stream.randperm(numel(available),1);i=available(order(1));
+        i = stream.randperm(n, 1);
     else
         pos=mod(k-1,n)+1;
         if pos==1

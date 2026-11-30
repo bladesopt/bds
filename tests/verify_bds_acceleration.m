@@ -98,7 +98,7 @@ end
 options.use_estimated_gradient_stop = false;
 options.use_function_value_stop = false;
 [xopt, fopt, exitflag, output] = ...
-    bds_without_acceleration_reference(fun, x0, options);
+    bds_without_acceleration_reference(fun, x0, frozen_rbds_options(options));
 
 end
 

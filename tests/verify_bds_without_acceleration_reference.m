@@ -38,7 +38,7 @@ for algorithm = algorithms
 
         production_options = disable_acceleration(options);
         production = run_solver(@bds, x0, production_options);
-        reference = run_solver(@bds_without_acceleration_reference, x0, options);
+        reference = run_solver(@bds_without_acceleration_reference, x0, frozen_rbds_options(options));
 
         assert(isequaln(production, reference), ...
             'Frozen BDS reference differs for Algorithm=%s, seed=%d.', ...
@@ -94,7 +94,7 @@ for algorithm = algorithms
     production = record_bds_execution(@bds, @objective, x0, ...
         disable_acceleration(options), random_state);
     reference = record_bds_execution(@bds_without_acceleration_reference, ...
-        @objective, x0, options, random_state);
+        @objective, x0, frozen_rbds_options(options), random_state);
     assert(isequaln(production, reference), ...
         'Full all-off trace differs for Algorithm=%s, budget=500*n, expand=2.', algorithm);
     fprintf('BDS_OFF_PAPER_BUDGET_TRACE_OK %s\n', algorithm);
